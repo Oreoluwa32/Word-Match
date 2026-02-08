@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76a69e0b64d908a42836c0330e43c63f, type: 3}
+  m_Name: Level_5
+  m_EditorClassIdentifier: Assembly-CSharp::WordMatch.Data.LevelData
+  levelID: 0
+  difficulty: 0
+  letters: AMNY
+  words:
+  - word: MANY
+    startPos: {x: 0, y: 2}
+    isVertical: 0
+  - word: MAY
+    startPos: {x: 1, y: 1}
+    isVertical: 1
+  - word: MAN
+    startPos: {x: 2, y: 0}
+    isVertical: 0
+  - word: ANY
+    startPos: {x: 3, y: 0}
+    isVertical: 1
+  gridWidth: 10
+  gridHeight: 10

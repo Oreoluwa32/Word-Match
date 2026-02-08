@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76a69e0b64d908a42836c0330e43c63f, type: 3}
+  m_Name: Level_15
+  m_EditorClassIdentifier: Assembly-CSharp::WordMatch.Data.LevelData
+  levelID: 2
+  difficulty: 2
+  letters: LBALEI
+  words:
+  - word: LABEL
+    startPos: {x: 2, y: 0}
+    isVertical: 0
+  - word: BELL
+    startPos: {x: 2, y: 3}
+    isVertical: 0
+  - word: LIABLE
+    startPos: {x: 0, y: 5}
+    isVertical: 0
+  - word: ALL
+    startPos: {x: 0, y: 7}
+    isVertical: 0
+  - word: LIE
+    startPos: {x: 3, y: 8}
+    isVertical: 0
+  - word: LAB
+    startPos: {x: 3, y: 10}
+    isVertical: 0
+  - word: LEAF
+    startPos: {x: 8, y: 0}
+    isVertical: 0
+  - word: BALL
+    startPos: {x: 4, y: 0}
+    isVertical: 1
+  - word: ABLE
+    startPos: {x: 3, y: 0}
+    isVertical: 1
+  - word: BILL
+    startPos: {x: 5, y: 0}
+    isVertical: 1
+  - word: LABEL
+    startPos: {x: 8, y: 0}
+    isVertical: 1
+  gridWidth: 12
+  gridHeight: 12

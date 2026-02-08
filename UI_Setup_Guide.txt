@@ -1,0 +1,124 @@
+# Word Match - Detailed Unity Setup Guide
+
+This guide provides step-by-step instructions to configure the Unity Editor to match the implementation.
+
+## 1. Global Setup
+- **Game View**: Set Aspect Ratio to **9:16 (Portrait)**.
+- **Canvas**:
+  - `UI Scale Mode`: **Scale With Screen Size**.
+  - `Reference Resolution`: **1080 x 1920**.
+  - `Screen Match Mode`: **Match Width or Height (0.5)**.
+
+## 2. Managers Setup
+Create an empty GameObject named **_Managers** in the root:
+1. Attach `GameManager.cs`.
+2. Attach `CurrencyManager.cs`.
+3. Attach `ScoreManager.cs`.
+4. In `GameManager`, add your `LevelData` assets to the **Levels** array.
+
+## 3. UI Hierarchy & Components
+
+### Canvas (Attach `UIManager.cs`)
+- Link the **StartPanel**, **GamePanel**, **WinPanel**, and **LeaderboardPanel** fields in the Inspector.
+
+### Currency & Score UI (Add to Canvas)
+- Create a UI Text (TMP) for **Coins**.
+- Create a UI Text (TMP) for **Score**.
+- Attach `CurrencyUI.cs` to the Canvas (or a child object) and link these two text fields.
+
+### StartPanel
+1. **PlayButton**: 
+   - OnClick event: Drag **Canvas** -> `UIManager.OnStartClicked`.
+2. **LeaderboardButton**:
+   - OnClick event: Drag **Canvas** -> `UIManager.OnLeaderboardClicked`.
+
+### GamePanel (The Play Area)
+The GamePanel contains the core interactive elements. Ensure they are layered correctly so inputs don't overlap.
+
+1. **Background**: A large UI Image covering the panel.
+2. **GridParent**:
+   - Attach `GridManager.cs`.
+   - Set as a center-aligned RectTransform.
+   - `Tile Prefab`: Assign the **GridTile** prefab.
+   - `Cell Size`: 120 (approx), `Spacing`: 15.
+   
+3. **WheelArea**: 
+   - Positioned in the lower half of the screen.
+   - **WheelCenter**: Empty RectTransform. Attach `LetterSelector.cs`.
+     - `Letter Prefab`: Assign **LetterButton** prefab.
+     - `Wheel Radius`: 250 (Adjust to fit your screen).
+     - `Points Per Segment`: 15 (For smooth Bezier curves).
+     - `Curve Intensity`: 0.3 (Higher = more curvy).
+   - **Line (Bezier)**: Create an empty object child of WheelCenter.
+     - Attach `LineRenderer`.
+     - `Width`: 0.15.
+     - `Color`: A vibrant selection color (e.g., Yellow or White).
+     - `Cap Vertices`: 5, `Corner Vertices`: 5 (For rounded look).
+     - `Alignment`: View.
+     - `Texture Mode`: Repeat (Optional, if using a patterned line).
+   - **CurrentWordText**: TMP object centered above the wheel to show the word being formed.
+
+4. **Power-Ups & UI**:
+   - **CurrencyDisplay**: Top right/left showing `CurrencyManager.Instance.CurrentCoins`.
+   - **HintButton**: Bottom left. Link to `HintManager.UseHint`.
+   - **FireButton**: Bottom right. Link to `HintManager.UseFirePowerUp`.
+
+## 4. Prefab Setup (Detailed)
+
+### GridTile Prefab
+- **Image**: Main background sprite.
+- **Text (TMP)**: Centered.
+- **Script**: `GridTile.cs`.
+  - Ensure the **Hidden Color** has full alpha if you want it visible but empty.
+  - The script will automatically uppercase the letter.
+
+### LetterButton Prefab (for Wheel)
+- **Image**: Circle sprite (e.g., 100x100).
+- **SelectionImage**: A glow/ring sprite child (enabled/disabled by script).
+- **Text (TMP)**: Centered.
+- **Collider**: Ensure it has an `Image` with `Raycast Target` checked for input detection.
+- **Script**: `LetterButton.cs`. Link the Text and SelectionImage fields.
+
+
+### ScoreEntry Prefab (for Leaderboard)
+- **Horizontal Layout Group**:
+  - **Text (TMP)**: To display "PlayerName: Score".
+
+## 6. Visual Polish & Layout Tips
+
+To make the GamePanel look professional, follow these recommendations:
+
+### Background & Atmosphere
+- **Background Image**: Don't use a flat color. Use the "Background" sprite provided in the PNG folder. Set it to `Image Type: Sliced` and give it a slight dark tint (e.g., Hex `#AAAAAA`) to make the foreground pop.
+- **Vignette**: Add a large black UI Image with a circular gradient (alpha at edges) to focus the player's attention on the center.
+
+### The Word Grid (GridParent)
+- **Positioning**: Place it in the **Top 60%** of the screen.
+- **GridTile Style**:
+  - Use a rounded square sprite for the background.
+  - Set `Hidden Color` to a semi-transparent dark blue or gray (e.g., Hex `#22222288`).
+  - Set `Revealed Color` to a bright White or Yellow.
+  - **Font**: Use the provided custom font in the TextMeshPro component.
+
+### The Selection Wheel (WheelArea)
+- **Positioning**: Place it in the **Bottom 30%** of the screen.
+- **LetterButton Style**:
+  - Use a high-quality circle sprite.
+  - **SelectionImage (Glow)**: Use a bright outer-glow sprite (Yellow/White). Set its `Raycast Target` to **False**.
+  - **Animation**: Add a small `Button` component to the LetterButton prefab if you want it to scale slightly on press.
+
+### The Bezier Line
+- **Line Material**: Create a new Material using the `UI/Default` shader. Set the color to a bright neon blue or yellow.
+- **Glow**: If possible, add a second, wider LineRenderer with lower alpha to create a glow effect around the main selection line.
+
+### UI Elements
+- **CurrentWordText**: 
+  - Place it exactly between the Grid and the Wheel.
+  - Use a bold font with an `Outline` (TMP property) to make it readable against any background.
+- **Currency/Score**: 
+  - Add small icons (Coins/Trophy) next to the text.
+  - Use a semi-transparent panel background behind the text for better contrast.
+
+### Layout Check
+- Ensure `GamePanel` is enabled and has its `RectTransform` set to **Stretch-Stretch** (0, 0, 0, 0) so it fills the screen.
+- Disable `StartPanel` when working on `GamePanel` to avoid hierarchy confusion.
